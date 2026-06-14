@@ -46,3 +46,18 @@ def get_jobs(
     db.close()
 
     return result
+
+@app.get("/companies")
+def get_companies():
+
+    db = SessionLocal()
+
+    companies = (
+        db.query(Job.company)
+        .distinct()
+        .all()
+    )
+
+    db.close()
+
+    return [c[0] for c in companies]

@@ -1,14 +1,22 @@
 import requests
 
-url = "https://boards-api.greenhouse.io/v1/boards/datadog/jobs"
 
-response = requests.get(url)
+def fetch_company_jobs(company_name):
 
-print(response.status_code)
+    url = (
+        f"https://boards-api.greenhouse.io/v1/boards/{company_name}/jobs"
+    )
 
-data = response.json()
+    response = requests.get(url)
 
-print(f"Jobs Found: {len(data['jobs'])}")
+    if response.status_code != 200:
+        print(f"Failed: {company_name}")
+        return []
 
-for job in data["jobs"][:5]:
-    print(job["title"])
+    jobs = response.json()["jobs"]
+
+    print(
+        f"{company_name}: {len(jobs)} jobs"
+    )
+
+    return jobs
